@@ -48,61 +48,50 @@ export default function CurrencyConverterLayout() {
     };
 
     return (
-        <Box className="flex-1" style={{ backgroundColor: '#2B1F1A' }}>
-            <SafeAreaView style={{ flex: 1 }}>
-                {/* Header */}
-                <HStack className="items-center justify-between px-4 py-3">
-                    <Pressable onPress={() => router.back()}>
-                        <Box className="p-2">
-                            <ChevronLeft color="#FFFFFF" size={28} />
-                        </Box>
-                    </Pressable>
-
-                    <Heading size="lg" className="text-white">
-                        Währungsumrechner
-                    </Heading>
-
-                    <Pressable onPress={refreshRate}>
-                        <Box className="p-2">
-                            <RefreshCw color="#FF9500" size={24} />
-                        </Box>
-                    </Pressable>
-                </HStack>
+        <Box className="flex-1 bg-gray-50">
+            <SafeAreaView style={{ flex: 1 }} edges={['top']}>
+                {/* Header - Genau wie taxiSearch */}
+                <Box className="bg-gray-900 px-4 py-4">
+                    <HStack className="items-center justify-between mb-2">
+                        <Pressable onPress={() => router.back()}>
+                            <ChevronLeft color="#ffffff" size={28} />
+                        </Pressable>
+                        <Heading size="xl" className="text-white">
+                            Währungsumrechner
+                        </Heading>
+                        <Pressable onPress={refreshRate}>
+                            <RefreshCw color="#ffffff" size={24} />
+                        </Pressable>
+                    </HStack>
+                </Box>
 
                 <ScrollView contentContainerStyle={{ paddingBottom: 32 }}>
                     <VStack space="lg" className="px-4 pt-4">
 
                         {/* Currency Selection Card */}
-                        <Box
-                            className="rounded-3xl p-4"
-                            style={{
-                                backgroundColor: 'rgba(255, 255, 255, 0.08)',
-                                borderWidth: 1,
-                                borderColor: 'rgba(255, 255, 255, 0.1)'
-                            }}
-                        >
+                        <Box className="bg-gray-200 rounded-xl p-4 shadow-sm border border-gray-300">
                             <HStack className="items-center justify-between">
                                 {/* Von (From) */}
                                 <VStack space="xs" style={{ flex: 1 }}>
-                                    <Text className="text-gray-400 text-xs">Von</Text>
+                                    <Text className="text-gray-500 text-xs font-semibold">Von</Text>
                                     <Pressable>
                                         <Box
-                                            className="rounded-2xl p-3"
+                                            className="rounded-xl p-3"
                                             style={{
-                                                backgroundColor: 'rgba(0, 0, 0, 0.3)',
+                                                backgroundColor: '#f3f4f6',
                                                 borderWidth: 1,
-                                                borderColor: 'rgba(255, 255, 255, 0.1)'
+                                                borderColor: '#e5e7eb'
                                             }}
                                         >
                                             <HStack className="items-center justify-between">
                                                 <HStack className="items-center" space="sm">
-                                                    {/* EU Flag Icon */}
+                                                    {/* EU/TR Flag Icon */}
                                                     <Box
                                                         className="rounded-full items-center justify-center"
                                                         style={{
                                                             width: 32,
                                                             height: 32,
-                                                            backgroundColor: fromCurrency === "EUR" ? '#457FCA' : '#8B1538'
+                                                            backgroundColor: fromCurrency === "EUR" ? '#457FCA' : '#e11d48'
                                                         }}
                                                     >
                                                         <Text className="text-white font-bold text-xs">
@@ -110,13 +99,13 @@ export default function CurrencyConverterLayout() {
                                                         </Text>
                                                     </Box>
                                                     <VStack>
-                                                        <Text className="text-white font-bold">{fromCurrency}</Text>
-                                                        <Text className="text-gray-400 text-xs">
+                                                        <Text className="text-gray-900 font-bold">{fromCurrency}</Text>
+                                                        <Text className="text-gray-500 text-xs">
                                                             {fromCurrency === "EUR" ? "Euro" : "Lira"}
                                                         </Text>
                                                     </VStack>
                                                 </HStack>
-                                                <ChevronDown color="#999" size={20} />
+                                                <ChevronDown color="#9ca3af" size={20} />
                                             </HStack>
                                         </Box>
                                     </Pressable>
@@ -129,34 +118,34 @@ export default function CurrencyConverterLayout() {
                                         style={{
                                             width: 40,
                                             height: 40,
-                                            backgroundColor: '#FF9500'
+                                            backgroundColor: '#f59e0b'
                                         }}
                                     >
-                                        <ArrowLeftRight color="#2B1F1A" size={20} />
+                                        <ArrowLeftRight color="#ffffff" size={20} />
                                     </Box>
                                 </Pressable>
 
                                 {/* Zu (To) */}
                                 <VStack space="xs" style={{ flex: 1 }}>
-                                    <Text className="text-gray-400 text-xs">Zu</Text>
+                                    <Text className="text-gray-500 text-xs font-semibold">Zu</Text>
                                     <Pressable>
                                         <Box
-                                            className="rounded-2xl p-3"
+                                            className="rounded-xl p-3"
                                             style={{
-                                                backgroundColor: 'rgba(0, 0, 0, 0.3)',
+                                                backgroundColor: '#f3f4f6',
                                                 borderWidth: 1,
-                                                borderColor: 'rgba(255, 255, 255, 0.1)'
+                                                borderColor: '#e5e7eb'
                                             }}
                                         >
                                             <HStack className="items-center justify-between">
                                                 <HStack className="items-center" space="sm">
-                                                    {/* TR Flag Icon */}
+                                                    {/* TR/EU Flag Icon */}
                                                     <Box
                                                         className="rounded-full items-center justify-center"
                                                         style={{
                                                             width: 32,
                                                             height: 32,
-                                                            backgroundColor: toCurrency === "TRY" ? '#8B1538' : '#457FCA'
+                                                            backgroundColor: toCurrency === "TRY" ? '#e11d48' : '#457FCA'
                                                         }}
                                                     >
                                                         <Text className="text-white font-bold text-xs">
@@ -164,13 +153,13 @@ export default function CurrencyConverterLayout() {
                                                         </Text>
                                                     </Box>
                                                     <VStack>
-                                                        <Text className="text-white font-bold">{toCurrency}</Text>
-                                                        <Text className="text-gray-400 text-xs">
+                                                        <Text className="text-gray-900 font-bold">{toCurrency}</Text>
+                                                        <Text className="text-gray-500 text-xs">
                                                             {toCurrency === "TRY" ? "Lira" : "Euro"}
                                                         </Text>
                                                     </VStack>
                                                 </HStack>
-                                                <ChevronDown color="#999" size={20} />
+                                                <ChevronDown color="#9ca3af" size={20} />
                                             </HStack>
                                         </Box>
                                     </Pressable>
@@ -179,15 +168,15 @@ export default function CurrencyConverterLayout() {
 
                             {/* Live Rate Display */}
                             <HStack className="items-center justify-center mt-4" space="sm">
-                                <TrendingUp color="#34C759" size={16} />
-                                <Text className="text-white font-semibold">
+                                <TrendingUp color="#10b981" size={16} />
+                                <Text className="text-gray-900 font-semibold">
                                     1 EUR = {exchangeRate.toFixed(2)} TRY
                                 </Text>
                                 <Box
                                     className="px-2 py-1 rounded-md"
-                                    style={{ backgroundColor: 'rgba(52, 199, 89, 0.2)' }}
+                                    style={{ backgroundColor: 'rgba(16, 185, 129, 0.1)' }}
                                 >
-                                    <Text className="text-green-400 text-xs font-bold">Live Rate</Text>
+                                    <Text className="text-green-600 text-xs font-bold">Live Rate</Text>
                                 </Box>
                             </HStack>
                         </Box>
@@ -196,15 +185,10 @@ export default function CurrencyConverterLayout() {
                         <HStack space="md" className="items-start">
                             {/* Price per Item */}
                             <VStack space="sm" className="flex-1">
-                                <Text className="text-white font-semibold text-center">Preis pro Artikel</Text>
+                                <Text className="text-gray-900 font-semibold text-center">Preis pro Artikel</Text>
                                 <Box
-                                    className="rounded-2xl p-4"
-                                    style={{
-                                        backgroundColor: 'rgba(255, 255, 255, 0.08)',
-                                        borderWidth: 1,
-                                        borderColor: 'rgba(255, 255, 255, 0.1)',
-                                        height: 80
-                                    }}
+                                    className="bg-gray-200 rounded-xl p-4 shadow-sm border border-gray-300"
+                                    style={{ height: 80 }}
                                 >
                                     <HStack className="items-center justify-between h-full">
                                         <Input
@@ -218,11 +202,11 @@ export default function CurrencyConverterLayout() {
                                                 onChangeText={setPricePerItem}
                                                 keyboardType="numeric"
                                                 placeholder="0"
-                                                className="text-white text-3xl font-bold"
-                                                placeholderTextColor="#666"
+                                                className="text-gray-900 text-3xl font-bold"
+                                                placeholderTextColor="#9ca3af"
                                             />
                                         </Input>
-                                        <Text className="text-white text-2xl font-bold ml-2">
+                                        <Text className="text-gray-900 text-2xl font-bold ml-2">
                                             {fromCurrency}
                                         </Text>
                                     </HStack>
@@ -231,53 +215,46 @@ export default function CurrencyConverterLayout() {
 
                             {/* Quantity Selector */}
                             <VStack space="sm" className="flex-1">
-                                <Text className="text-white font-semibold text-center">Menge</Text>
+                                <Text className="text-gray-900 font-semibold text-center">Menge</Text>
                                 <Box
-                                    className="rounded-2xl p-4"
-                                    style={{
-                                        backgroundColor: 'rgba(255, 255, 255, 0.08)',
-                                        borderWidth: 1,
-                                        borderColor: 'rgba(255, 255, 255, 0.1)',
-                                        height: 80
-                                    }}
+                                    className="bg-gray-200 rounded-xl p-4 shadow-sm border border-gray-300"
+                                    style={{ height: 80 }}
                                 >
                                     <HStack className="items-center justify-center h-full" space="md">
                                         <Pressable onPress={() => setQuantity(Math.max(1, quantity - 1))}>
                                             <Box
                                                 className="rounded-xl items-center justify-center"
                                                 style={{
-                                                    width: 48,
-                                                    height: 48,
-                                                    backgroundColor: 'rgba(255, 255, 255, 0.1)'
+                                                    width: 40,
+                                                    height: 40,
+                                                    backgroundColor: '#f3f4f6'
                                                 }}
                                             >
-                                                <Minus color="#FFFFFF" size={24} />
+                                                <Minus color="#6b7280" size={20} />
                                             </Box>
                                         </Pressable>
 
                                         <Box
                                             className="rounded-xl items-center justify-center"
                                             style={{
-                                                width: 60,
-                                                height: 48,
-                                                backgroundColor: 'rgba(255, 149, 0, 0.2)',
-                                                borderWidth: 2,
-                                                borderColor: '#FF9500'
+                                                width: 50,
+                                                height: 40,
+                                                backgroundColor: '#f59e0b'
                                             }}
                                         >
-                                            <Text className="text-white text-2xl font-bold">{quantity}</Text>
+                                            <Text className="text-white text-xl font-bold">{quantity}</Text>
                                         </Box>
 
                                         <Pressable onPress={() => setQuantity(quantity + 1)}>
                                             <Box
                                                 className="rounded-xl items-center justify-center"
                                                 style={{
-                                                    width: 48,
-                                                    height: 48,
-                                                    backgroundColor: 'rgba(255, 255, 255, 0.1)'
+                                                    width: 40,
+                                                    height: 40,
+                                                    backgroundColor: '#f3f4f6'
                                                 }}
                                             >
-                                                <Plus color="#FFFFFF" size={24} />
+                                                <Plus color="#6b7280" size={20} />
                                             </Box>
                                         </Pressable>
                                     </HStack>
@@ -287,15 +264,10 @@ export default function CurrencyConverterLayout() {
 
                         {/* Total Cost Display */}
                         <Box
-                            className="rounded-3xl p-6"
-                            style={{
-                                backgroundColor: 'rgba(0, 0, 0, 0.4)',
-                                borderWidth: 2,
-                                borderColor: 'rgba(255, 149, 0, 0.3)'
-                            }}
+                            className="bg-gray-200 rounded-xl p-6 shadow-sm border border-gray-300"
                         >
                             <VStack space="md">
-                                <Text className="text-gray-400 text-center">Geschätzte Gesamtkosten</Text>
+                                <Text className="text-gray-500 text-center font-semibold">Geschätzte Gesamtkosten</Text>
 
                                 {/* Main Converted Amount */}
                                 <HStack className="items-end justify-center">
@@ -303,7 +275,7 @@ export default function CurrencyConverterLayout() {
                                         className="font-bold"
                                         style={{
                                             fontSize: 48,
-                                            color: '#FF9500'
+                                            color: '#f59e0b'
                                         }}
                                     >
                                         {totalConverted.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ".")}
@@ -312,7 +284,7 @@ export default function CurrencyConverterLayout() {
                                         className="font-bold mb-2 ml-2"
                                         style={{
                                             fontSize: 24,
-                                            color: '#FF9500'
+                                            color: '#f59e0b'
                                         }}
                                     >
                                         {toCurrency}
@@ -323,18 +295,18 @@ export default function CurrencyConverterLayout() {
                                 <HStack className="items-center justify-between">
                                     <VStack>
                                         <Text className="text-gray-500 text-xs">ORIGINAL</Text>
-                                        <Text className="text-white text-lg font-semibold">
+                                        <Text className="text-gray-900 text-lg font-semibold">
                                             {totalInOriginal.toFixed(2)} {fromCurrency}
                                         </Text>
                                     </VStack>
 
                                     <Box
                                         className="px-3 py-2 rounded-lg"
-                                        style={{ backgroundColor: 'rgba(52, 199, 89, 0.2)' }}
+                                        style={{ backgroundColor: 'rgba(16, 185, 129, 0.1)' }}
                                     >
                                         <HStack className="items-center" space="xs">
-                                            <BadgeCheck color="#34C759" size={16} />
-                                            <Text className="text-green-400 text-sm font-bold">
+                                            <BadgeCheck color="#10b981" size={16} />
+                                            <Text className="text-green-600 text-sm font-bold">
                                                 Fairer Preis
                                             </Text>
                                         </HStack>
@@ -345,20 +317,18 @@ export default function CurrencyConverterLayout() {
 
                         {/* Warning Alert */}
                         <Box
-                            className="rounded-2xl p-4"
+                            className="bg-gray-200 rounded-xl p-4 shadow-sm border border-orange-300"
                             style={{
-                                backgroundColor: 'rgba(255, 149, 0, 0.1)',
-                                borderWidth: 1,
-                                borderColor: 'rgba(255, 149, 0, 0.3)'
+                                backgroundColor: 'rgba(251, 146, 60, 0.12)',
                             }}
                         >
                             <HStack space="sm">
-                                <AlertTriangle color="#FF9500" size={20} style={{ marginTop: 2 }} />
+                                <AlertTriangle color="#f59e0b" size={20} style={{ marginTop: 2 }} />
                                 <VStack className="flex-1">
-                                    <Text className="text-orange-300 font-bold text-sm">
+                                    <Text className="text-orange-600 font-bold text-sm">
                                         Touristenfalle Warnung:
                                     </Text>
-                                    <Text className="text-orange-200 text-xs mt-1">
+                                    <Text className="text-gray-600 text-xs mt-1">
                                         Einige Verkäufer verwenden einen älteren Wechselkurs. Achten Sie
                                         darauf, dass der Preis nicht höher als 2.700 TRY ist.
                                     </Text>
@@ -369,10 +339,15 @@ export default function CurrencyConverterLayout() {
                         {/* Recalculate Button */}
                         <Button
                             size="xl"
-                            className="rounded-2xl"
+                            className="rounded-xl"
                             style={{
-                                backgroundColor: '#FF9500',
-                                height: 56
+                                backgroundColor: '#f59e0b',
+                                height: 56,
+                                shadowColor: '#f59e0b',
+                                shadowOffset: { width: 0, height: 4 },
+                                shadowOpacity: 0.3,
+                                shadowRadius: 8,
+                                elevation: 6,
                             }}
                             onPress={() => {
                                 console.log("Recalculating...");
