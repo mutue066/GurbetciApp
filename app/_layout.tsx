@@ -7,6 +7,7 @@ export default function RootLayout() {
       <Stack>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="(taxi)" options={{ headerShown: false }} />
+        <Stack.Screen name="(market)" options={{ headerShown: false }} />
         <Stack.Screen name="+not-found" />
       </Stack>
     </GluestackUIProvider>

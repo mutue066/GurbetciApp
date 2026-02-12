@@ -69,7 +69,7 @@ export default function HomeScreen() {
                             {/* Markt Preise */}
                             <Pressable
                                 style={{ width: '47%', minWidth: 150 }}
-                                onPress={() => router.push('/(tabs)/currencyConverter')}
+                                onPress={() => router.push('/(market)/comparePrice')}
                             >
                                 <Box className="bg-orange-600 rounded-2xl shadow-md p-5" style={{ height: 180 }}>
                                     <VStack space="md" className="h-full justify-between">
