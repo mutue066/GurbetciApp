@@ -14,7 +14,8 @@ import {
     Plus,
     CreditCard,
     Users,
-    ChevronRight
+    ChevronRight,
+    ChevronLeft
 } from "lucide-react-native";
 import { useRouter } from "expo-router";
 import {
@@ -123,59 +124,51 @@ export default function FraudReportLayout() {
     };
 
     return (
-        <Box className="flex-1" style={{ backgroundColor: '#2B1F1A' }}>
-            <SafeAreaView style={{ flex: 1 }}>
-                {/* Search Bar */}
-                <Box className="px-4 py-3">
-                    <HStack space="sm" className="items-center">
-                        <Box
-                            className="flex-1 rounded-2xl px-4"
-                            style={{
-                                backgroundColor: 'rgba(255, 255, 255, 0.08)',
-                                borderWidth: 1,
-                                borderColor: 'rgba(255, 255, 255, 0.1)',
-                                height: 48
-                            }}
-                        >
-                            <HStack className="items-center h-full" space="sm">
-                                <Search color="#999" size={20} />
-                                <Input
-                                    variant="outline"
-                                    className="flex-1 border-0"
-                                    style={{ backgroundColor: 'transparent' }}
-                                >
-                                    <InputField
-                                        value={searchQuery}
-                                        onChangeText={setSearchQuery}
-                                        placeholder="Search location or scam type"
-                                        placeholderTextColor="#666"
-                                        className="text-white"
-                                    />
-                                </Input>
-                            </HStack>
-                        </Box>
-
-                        <Pressable>
-                            <Box
-                                className="rounded-2xl items-center justify-center"
-                                style={{
-                                    width: 48,
-                                    height: 48,
-                                    backgroundColor: 'rgba(255, 255, 255, 0.08)',
-                                    borderWidth: 1,
-                                    borderColor: 'rgba(255, 255, 255, 0.1)'
-                                }}
-                            >
-                                <Text className="text-white">☰</Text>
-                            </Box>
+        <Box className="flex-1 bg-gray-50">
+            <SafeAreaView style={{ flex: 1 }} edges={['top']}>
+                {/* Header - Genau wie taxiSearch */}
+                <Box className="bg-gray-900 px-4 py-4">
+                    <HStack className="items-center justify-between mb-2">
+                        <Pressable onPress={() => router.back()}>
+                            <ChevronLeft color="#ffffff" size={28} />
                         </Pressable>
+                        <Heading size="xl" className="text-white">
+                            Betrugswarnung
+                        </Heading>
+                        <Box style={{ width: 28 }} />
                     </HStack>
 
-                    {/* Category Filters */}
+                    {/* Search Bar */}
+                    <Box className="relative">
+                        <Box className="absolute left-3 top-3 z-10">
+                            <Search color="#9ca3af" size={20} />
+                        </Box>
+                        <Input
+                            variant="outline"
+                            className="border-0"
+                            style={{
+                                backgroundColor: '#374151',
+                                borderRadius: 12,
+                                paddingHorizontal: 44,
+                                paddingVertical: 12,
+                            }}
+                        >
+                            <InputField
+                                value={searchQuery}
+                                onChangeText={setSearchQuery}
+                                placeholder="Ort oder Betrugsart suchen"
+                                placeholderTextColor="#9ca3af"
+                                className="text-white"
+                            />
+                        </Input>
+                    </Box>
+                </Box>
+
+                {/* Category Filters */}
+                <Box className="px-4 py-3 bg-white border-b border-gray-200">
                     <ScrollView
                         horizontal
                         showsHorizontalScrollIndicator={false}
-                        className="mt-3"
                     >
                         <HStack space="sm">
                             {Object.values(FraudCategory).map((category) => (
@@ -184,24 +177,22 @@ export default function FraudReportLayout() {
                                     onPress={() => setSelectedCategory(category)}
                                 >
                                     <Box
-                                        className="px-4 py-2 rounded-xl"
+                                        className="px-4 py-2 rounded-full"
                                         style={{
                                             backgroundColor: selectedCategory === category
-                                                ? '#FF9500'
-                                                : 'rgba(255, 255, 255, 0.08)',
-                                            borderWidth: 1,
-                                            borderColor: selectedCategory === category
-                                                ? '#FF9500'
-                                                : 'rgba(255, 255, 255, 0.1)'
+                                                ? '#f59e0b'
+                                                : '#f3f4f6'
                                         }}
                                     >
                                         <HStack space="xs" className="items-center">
                                             <Text>{FraudCategoryIcons[category]}</Text>
                                             <Text
-                                                className={selectedCategory === category
-                                                    ? "text-white font-bold"
-                                                    : "text-gray-300"
-                                                }
+                                                className="text-sm font-bold"
+                                                style={{
+                                                    color: selectedCategory === category
+                                                        ? '#ffffff'
+                                                        : '#6b7280'
+                                                }}
                                             >
                                                 {FraudCategoryLabels[category].de}
                                             </Text>
@@ -215,12 +206,12 @@ export default function FraudReportLayout() {
 
                 {/* Map Container */}
                 <Box style={{ flex: 1, position: 'relative' }}>
-                    {/* Map Background with dark overlay */}
+                    {/* Map Background with light overlay */}
                     <Box
                         style={{
                             width: '100%',
                             height: '100%',
-                            backgroundColor: '#1a2332',
+                            backgroundColor: '#e0e7ff',
                             position: 'relative'
                         }}
                     >
@@ -232,7 +223,7 @@ export default function FraudReportLayout() {
                                 left: 0,
                                 right: 0,
                                 bottom: 0,
-                                opacity: 0.3
+                                opacity: 0.2
                             }}
                         >
                             {/* Map street lines simulation */}
@@ -245,7 +236,7 @@ export default function FraudReportLayout() {
                                         left: 0,
                                         right: 0,
                                         height: 1,
-                                        backgroundColor: '#8ec3b9'
+                                        backgroundColor: '#6366f1'
                                     }}
                                 />
                             ))}
@@ -258,7 +249,7 @@ export default function FraudReportLayout() {
                                         top: 0,
                                         bottom: 0,
                                         width: 1,
-                                        backgroundColor: '#8ec3b9'
+                                        backgroundColor: '#6366f1'
                                     }}
                                 />
                             ))}
@@ -279,7 +270,7 @@ export default function FraudReportLayout() {
                                 style={{
                                     fontSize: 48,
                                     fontWeight: 'bold',
-                                    color: 'rgba(255, 255, 255, 0.1)',
+                                    color: 'rgba(99, 102, 241, 0.1)',
                                     letterSpacing: 8
                                 }}
                             >
@@ -317,10 +308,10 @@ export default function FraudReportLayout() {
                                                 height: 40,
                                                 backgroundColor: getMarkerColor(report.category),
                                                 borderWidth: 3,
-                                                borderColor: selectedReport?.id === report.id ? '#FFFFFF' : 'rgba(255, 255, 255, 0.5)',
+                                                borderColor: selectedReport?.id === report.id ? '#111827' : 'rgba(17, 24, 39, 0.3)',
                                                 shadowColor: '#000',
                                                 shadowOffset: { width: 0, height: 2 },
-                                                shadowOpacity: 0.5,
+                                                shadowOpacity: 0.3,
                                                 shadowRadius: 4,
                                             }}
                                         >
@@ -362,11 +353,12 @@ export default function FraudReportLayout() {
                             style={{
                                 width: 56,
                                 height: 56,
-                                backgroundColor: '#FF9500',
-                                shadowColor: '#000',
+                                backgroundColor: '#f59e0b',
+                                shadowColor: '#f59e0b',
                                 shadowOffset: { width: 0, height: 4 },
-                                shadowOpacity: 0.3,
+                                shadowOpacity: 0.4,
                                 shadowRadius: 8,
+                                elevation: 6,
                             }}
                         >
                             <Plus color="#FFFFFF" size={28} />
@@ -383,27 +375,18 @@ export default function FraudReportLayout() {
                         }}
                     >
                         <Box
-                            className="rounded-3xl p-4"
-                            style={{
-                                backgroundColor: '#1C1410',
-                                borderWidth: 1,
-                                borderColor: 'rgba(255, 255, 255, 0.1)',
-                                shadowColor: '#000',
-                                shadowOffset: { width: 0, height: -4 },
-                                shadowOpacity: 0.3,
-                                shadowRadius: 12,
-                            }}
+                            className="bg-gray-200 rounded-xl p-4 shadow-sm border border-gray-300"
                         >
                             <VStack space="md">
                                 {/* Location Header */}
                                 <HStack className="items-start justify-between">
                                     <VStack className="flex-1">
-                                        <Heading size="lg" className="text-white">
+                                        <Heading size="lg" className="text-gray-900">
                                             {selectedReport.location}
                                         </Heading>
                                         <HStack className="items-center mt-1" space="xs">
-                                            <MapPin color="#999" size={14} />
-                                            <Text className="text-gray-400 text-sm">
+                                            <MapPin color="#6b7280" size={14} />
+                                            <Text className="text-gray-600 text-sm">
                                                 Istanbul, Türkei
                                             </Text>
                                         </HStack>
@@ -435,34 +418,24 @@ export default function FraudReportLayout() {
                                 {/* Stats */}
                                 <HStack space="md">
                                     <Box
-                                        className="flex-1 rounded-2xl p-3"
-                                        style={{
-                                            backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                                            borderWidth: 1,
-                                            borderColor: 'rgba(255, 255, 255, 0.1)'
-                                        }}
+                                        className="flex-1 bg-white rounded-xl p-3 shadow-sm border border-gray-200"
                                     >
-                                        <Text className="text-gray-400 text-xs">REPORTS (24H)</Text>
+                                        <Text className="text-gray-500 text-xs">REPORTS (24H)</Text>
                                         <HStack className="items-end mt-1" space="xs">
-                                            <Text className="text-white font-bold text-2xl">
+                                            <Text className="text-gray-900 font-bold text-2xl">
                                                 {selectedReport.reports}
                                             </Text>
-                                            <Text className="text-red-400 text-sm mb-1">▲3</Text>
+                                            <Text className="text-red-500 text-sm mb-1">▲3</Text>
                                         </HStack>
                                     </Box>
 
                                     <Box
-                                        className="flex-1 rounded-2xl p-3"
-                                        style={{
-                                            backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                                            borderWidth: 1,
-                                            borderColor: 'rgba(255, 255, 255, 0.1)'
-                                        }}
+                                        className="flex-1 bg-white rounded-xl p-3 shadow-sm border border-gray-200"
                                     >
-                                        <Text className="text-gray-400 text-xs">TOP SCAM</Text>
+                                        <Text className="text-gray-500 text-xs">TOP SCAM</Text>
                                         <HStack className="items-center mt-1" space="xs">
-                                            <CreditCard color="#FF9500" size={16} />
-                                            <Text className="text-white font-bold text-sm">
+                                            <CreditCard color="#f59e0b" size={16} />
+                                            <Text className="text-gray-900 font-bold text-sm">
                                                 {selectedReport.title}
                                             </Text>
                                         </HStack>
@@ -472,17 +445,15 @@ export default function FraudReportLayout() {
                                 {/* Latest Incident */}
                                 <Box>
                                     <HStack className="items-center justify-between mb-2">
-                                        <Text className="text-white font-semibold">LATEST INCIDENT</Text>
-                                        <Text className="text-blue-400 text-sm">View All</Text>
+                                        <Text className="text-gray-900 font-semibold">LATEST INCIDENT</Text>
+                                        <Text className="text-blue-500 text-sm">View All</Text>
                                     </HStack>
 
                                     <Pressable>
                                         <Box
-                                            className="rounded-2xl p-3"
+                                            className="bg-white rounded-xl p-3 shadow-sm border border-orange-200"
                                             style={{
-                                                backgroundColor: 'rgba(255, 149, 0, 0.05)',
-                                                borderWidth: 1,
-                                                borderColor: 'rgba(255, 149, 0, 0.2)'
+                                                backgroundColor: 'rgba(251, 146, 60, 0.05)',
                                             }}
                                         >
                                             <HStack space="sm">
@@ -491,17 +462,17 @@ export default function FraudReportLayout() {
                                                     style={{
                                                         width: 40,
                                                         height: 40,
-                                                        backgroundColor: 'rgba(255, 149, 0, 0.2)'
+                                                        backgroundColor: 'rgba(251, 146, 60, 0.2)'
                                                     }}
                                                 >
-                                                    <Users color="#FF9500" size={20} />
+                                                    <Users color="#f59e0b" size={20} />
                                                 </Box>
 
                                                 <VStack className="flex-1">
-                                                    <Text className="text-white font-bold">
+                                                    <Text className="text-gray-900 font-bold">
                                                         {selectedReport.title}
                                                     </Text>
-                                                    <Text className="text-gray-400 text-xs mt-1" numberOfLines={2}>
+                                                    <Text className="text-gray-600 text-xs mt-1" numberOfLines={2}>
                                                         {selectedReport.description}
                                                     </Text>
                                                     <Text className="text-gray-500 text-xs mt-1">
@@ -509,7 +480,7 @@ export default function FraudReportLayout() {
                                                     </Text>
                                                 </VStack>
 
-                                                <ChevronRight color="#666" size={20} />
+                                                <ChevronRight color="#9ca3af" size={20} />
                                             </HStack>
                                         </Box>
                                     </Pressable>
