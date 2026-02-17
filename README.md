@@ -24,7 +24,7 @@ Gurbetci App löst dieses Problem durch Schwarmintelligenz und Geo-Daten. Die Ap
 
 ### Kernfunktionen
 
-* **📡 Community Scam Radar:** Das Herzstück der App. Ein prominentes Warnsystem (wie im Code-Snippet), das basierend auf dem aktuellen GPS-Standort sofort Alarm schlägt, wenn bekannte Betrugsmaschen in der Nähe aktiv sind.
+* **📡 Community Scam Radar:** Das Herzstück der App. Ein prominentes Warnsystem, das basierend auf dem aktuellen GPS-Standort sofort Alarm schlägt, wenn bekannte Betrugsmaschen in der Nähe aktiv sind.
 * **📍 Interaktive Gefahrenkarte:** Eine visuelle Übersicht (Heatmap) von Orten, die man meiden sollte oder bei denen erhöhte Vorsicht geboten ist.
 * **📢 Melde-System:** Nutzer können Vorfälle (z.B. Taschendiebstahl, aufdringliche Verkäufer) schnell melden und so andere warnen.
 * **🎓 Wiki & Prävention:** Erklärungen zu gängigen Tricks in der jeweiligen Region (z.B. "Der Ring-Trick" in Paris oder "TukTuk-Scams" in Bangkok), damit Nutzer präventiv Bescheid wissen.
