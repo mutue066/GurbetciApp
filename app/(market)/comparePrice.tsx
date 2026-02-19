@@ -148,7 +148,7 @@ export default function MarketPricesScreen() {
                                                             backgroundColor: '#ffffff',
                                                         }}
                                                     >
-                                                        <Text style={{ fontSize: 48 }}>
+                                                        <Text className="text-5xl">
                                                             {product.image}
                                                         </Text>
                                                     </Box>

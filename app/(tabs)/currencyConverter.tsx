@@ -272,18 +272,19 @@ export default function CurrencyConverterLayout() {
                                 {/* Main Converted Amount */}
                                 <HStack className="items-end justify-center">
                                     <Text
-                                        className="font-bold"
+                                        className="font-bold text-4xl"
+                                        numberOfLines={1}
+                                        adjustsFontSizeToFit={true}
+                                        minimumFontScale={0.5}
                                         style={{
-                                            fontSize: 48,
                                             color: '#f59e0b'
                                         }}
                                     >
                                         {totalConverted.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ".")}
                                     </Text>
                                     <Text
-                                        className="font-bold mb-2 ml-2"
+                                        className="font-bold mb-2 ml-2 text-2xl"
                                         style={{
-                                            fontSize: 24,
                                             color: '#f59e0b'
                                         }}
                                     >
