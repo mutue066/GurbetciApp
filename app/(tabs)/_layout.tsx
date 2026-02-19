@@ -1,5 +1,5 @@
 import { Tabs } from "expo-router";
-import { Home, Calculator, Section, ShieldAlert } from "lucide-react-native";
+import { Home, Calculator, ShieldAlert } from "lucide-react-native";
 
 export default function RootLoayout() {
     return (
@@ -24,15 +24,6 @@ export default function RootLoayout() {
                     tabBarIcon: ({ color }) => <Calculator size={24} color={color} />
                 }}
             />
-
-            <Tabs.Screen
-                name="legalAssis"
-                options={{
-                    title: 'Rechtliche Hilfe',
-                    tabBarIcon: ({ color }) => <Section size={24} color={color} />
-                }}
-            />
-
 
             <Tabs.Screen
                 name="fraudReport"
