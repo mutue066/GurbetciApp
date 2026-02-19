@@ -6,7 +6,7 @@ import { VStack } from "@/components/ui/vstack";
 import { HStack } from "@/components/ui/hstack";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Pressable, ScrollView } from "react-native";
-import { ShieldAlert, BadgeEuro, Scale, Car } from "lucide-react-native";
+import { ShieldAlert, BadgeEuro, Newspaper, Car } from "lucide-react-native";
 import { useRouter } from "expo-router";
 
 
@@ -84,19 +84,19 @@ export default function HomeScreen() {
                                 </Box>
                             </Pressable>
 
-                            {/* Rechts-AI */}
+                            {/* Rechts-Radar */}
                             <Pressable
                                 style={{ width: '47%', minWidth: 150 }}
-                                onPress={() => router.push('/(tabs)/legalAssis')}
+                                onPress={() => router.push('/(legal)/legal')}
                             >
                                 <Box className="bg-purple-600 rounded-2xl shadow-md p-5" style={{ height: 180 }}>
                                     <VStack space="md" className="h-full justify-between">
                                         <Box className="bg-purple-500 self-start p-3 rounded-xl">
-                                            <Scale color="#ffffff" size={24} />
+                                            <Newspaper color="#ffffff" size={24} />
                                         </Box>
                                         <VStack>
-                                            <Heading size="md" className="text-white">Rechts-AI</Heading>
-                                            <Text className="text-purple-100 text-xs">Zoll & Gesetze fragen</Text>
+                                            <Heading size="md" className="text-white">Rechts-Radar</Heading>
+                                            <Text className="text-purple-100 text-xs">Gesetze & Betrugsschutz</Text>
                                         </VStack>
                                     </VStack>
                                 </Box>

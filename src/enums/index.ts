@@ -20,3 +20,9 @@ export {
     TaxiStatusColors,
     calculateTaxiStatus
 } from './TaxiStatus';
+
+export {
+    LegalCategory,
+    LegalCategoryLabels,
+    LegalCategoryColors
+} from './LegalCategory';
