@@ -172,8 +172,10 @@ export default function ProductDetailScreen() {
                                         </Text>
                                         <HStack className="items-end" space="xs">
                                             <Text
-                                                className="text-green-600 font-bold"
-                                                style={{ fontSize: 32 }}
+                                                className="text-green-600 font-bold text-3xl"
+                                                numberOfLines={1}
+                                                adjustsFontSizeToFit={true}
+                                                minimumFontScale={0.6}
                                             >
                                                 {lowestPrice.price.toFixed(2)} ₺
                                             </Text>

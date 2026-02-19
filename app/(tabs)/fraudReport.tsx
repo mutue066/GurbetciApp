@@ -267,9 +267,8 @@ export default function FraudReportLayout() {
                             }}
                         >
                             <Text
+                                className="font-bold text-5xl tracking-widest"
                                 style={{
-                                    fontSize: 48,
-                                    fontWeight: 'bold',
                                     color: 'rgba(99, 102, 241, 0.1)',
                                     letterSpacing: 8
                                 }}

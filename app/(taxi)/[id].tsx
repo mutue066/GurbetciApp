@@ -266,7 +266,12 @@ export default function TaxiDetailScreen() {
                                         <Text className="text-white text-lg font-bold">TR</Text>
                                     </Box>
                                     {/* Kennzeichen */}
-                                    <Text className="text-gray-900 font-bold tracking-widest" style={{ fontSize: 32 }}>
+                                    <Text
+                                        className="text-gray-900 font-bold tracking-widest text-3xl"
+                                        numberOfLines={1}
+                                        adjustsFontSizeToFit={true}
+                                        minimumFontScale={0.5}
+                                    >
                                         {taxiData.licensePlate}
                                     </Text>
                                 </HStack>
@@ -496,7 +501,12 @@ export default function TaxiDetailScreen() {
                                         <Text className="text-white text-xs font-semibold mb-1">
                                             GESCHÄTZTER PREIS
                                         </Text>
-                                        <Text className="text-white font-bold" style={{ fontSize: 28 }}>
+                                        <Text
+                                            className="text-white font-bold text-3xl"
+                                            numberOfLines={1}
+                                            adjustsFontSizeToFit={true}
+                                            minimumFontScale={0.6}
+                                        >
                                             {estimatedPrice.min}₺ - {estimatedPrice.max}₺
                                         </Text>
                                     </Box>
