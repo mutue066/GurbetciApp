@@ -1,4 +1,5 @@
 import { GluestackUIProvider } from '@/components/ui/gluestack-ui-provider';
+import { ConvexClientProvider } from '@/src/providers/ConvexClientProvider';
 import '@/global.css';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { useFonts } from 'expo-font';
@@ -31,14 +32,16 @@ export default function RootLayout() {
   }
 
   return (
-    <GluestackUIProvider mode="light">
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="(taxi)" options={{ headerShown: false }} />
-        <Stack.Screen name="(market)" options={{ headerShown: false }} />
-        <Stack.Screen name="(legal)" options={{ headerShown: false }} />
-        <Stack.Screen name="+not-found" />
-      </Stack>
-    </GluestackUIProvider>
+    <ConvexClientProvider>
+      <GluestackUIProvider mode="light">
+        <Stack>
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="(taxi)" options={{ headerShown: false }} />
+          <Stack.Screen name="(market)" options={{ headerShown: false }} />
+          <Stack.Screen name="(legal)" options={{ headerShown: false }} />
+          <Stack.Screen name="+not-found" />
+        </Stack>
+      </GluestackUIProvider>
+    </ConvexClientProvider>
   );
 }
