@@ -1,17 +1,19 @@
+import { useUser, useAuth as useClerkAuth } from "@clerk/clerk-expo";
+
 /**
  * useAuth – zentraler Auth-Hook
  *
- * Aktuell: Platzhalter (immer nicht eingeloggt)
- * Später: wird durch Clerk ersetzt ohne dass die Screens geändert werden müssen
+ * Importiert von @clerk/clerk-react (nicht clerk-expo) um den
+ * expo-auth-session / expo-crypto Native-Module-Fehler in Expo Go zu vermeiden.
+ * useSSO (OAuth/Apple) wird erst im Development Build gebraucht.
  */
 export function useAuth() {
-    // TODO: Durch Clerk ersetzen:
-    // const { isSignedIn, user, signOut } = useUser();
-    const isLoggedIn = false;
-    const user = null;
+    const { isSignedIn, user } = useUser();
+    const { signOut } = useClerkAuth();
 
     return {
-        isLoggedIn,
-        user,
+        isLoggedIn: isSignedIn ?? false,
+        user: user ?? null,
+        signOut,
     };
 }
