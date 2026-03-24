@@ -15,7 +15,8 @@ import {
     CreditCard,
     Users,
     ChevronRight,
-    ChevronLeft
+    ChevronLeft,
+    Lock
 } from "lucide-react-native";
 import { useRouter } from "expo-router";
 import {
@@ -26,6 +27,8 @@ import {
     RiskLevel,
     RiskLevelColors
 } from "@/src/enums";
+import { useAuth } from "@/src/hooks/useAuth";
+import { AuthModal } from "@/src/components/AuthModal";
 
 // Mock Data für Istanbul
 interface FraudReport {
@@ -103,10 +106,21 @@ const mockReports: FraudReport[] = [
 
 export default function FraudReportLayout() {
     const router = useRouter();
+    const { isLoggedIn } = useAuth();
 
     const [selectedCategory, setSelectedCategory] = useState<FraudCategory>(FraudCategory.ALL);
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedReport, setSelectedReport] = useState<FraudReport | null>(mockReports[0]);
+    const [showAuthModal, setShowAuthModal] = useState(false);
+
+    const handleReportPress = () => {
+        if (!isLoggedIn) {
+            setShowAuthModal(true);
+        } else {
+            // TODO: Navigation zum Fraud-Report Formular
+            // router.push('/(tabs)/fraudReportForm');
+        }
+    };
 
     // Filter reports based on category
     const filteredReports = mockReports.filter(report =>
@@ -341,6 +355,7 @@ export default function FraudReportLayout() {
 
                     {/* Add Report Button (Floating) */}
                     <Pressable
+                        onPress={handleReportPress}
                         style={{
                             position: 'absolute',
                             bottom: 280,
@@ -352,15 +367,18 @@ export default function FraudReportLayout() {
                             style={{
                                 width: 56,
                                 height: 56,
-                                backgroundColor: '#f59e0b',
-                                shadowColor: '#f59e0b',
+                                backgroundColor: isLoggedIn ? '#f59e0b' : '#9ca3af',
+                                shadowColor: isLoggedIn ? '#f59e0b' : '#9ca3af',
                                 shadowOffset: { width: 0, height: 4 },
-                                shadowOpacity: 0.4,
+                                shadowOpacity: isLoggedIn ? 0.4 : 0.2,
                                 shadowRadius: 8,
                                 elevation: 6,
                             }}
                         >
-                            <Plus color="#FFFFFF" size={28} />
+                            {isLoggedIn
+                                ? <Plus color="#FFFFFF" size={28} />
+                                : <Lock color="#FFFFFF" size={22} />
+                            }
                         </Box>
                     </Pressable>
                 </Box>
@@ -369,13 +387,9 @@ export default function FraudReportLayout() {
                 {selectedReport && (
                     <Box
                         className="absolute bottom-0 left-0 right-0 px-4 pb-4"
-                        style={{
-                            backgroundColor: 'transparent'
-                        }}
+                        style={{ backgroundColor: 'transparent' }}
                     >
-                        <Box
-                            className="bg-gray-200 rounded-xl p-4 shadow-sm border border-gray-300"
-                        >
+                        <Box className="bg-gray-200 rounded-xl p-4 shadow-sm border border-gray-300">
                             <VStack space="md">
                                 {/* Location Header */}
                                 <HStack className="items-start justify-between">
@@ -416,9 +430,7 @@ export default function FraudReportLayout() {
 
                                 {/* Stats */}
                                 <HStack space="md">
-                                    <Box
-                                        className="flex-1 bg-white rounded-xl p-3 shadow-sm border border-gray-200"
-                                    >
+                                    <Box className="flex-1 bg-white rounded-xl p-3 shadow-sm border border-gray-200">
                                         <Text className="text-gray-500 text-xs">REPORTS (24H)</Text>
                                         <HStack className="items-end mt-1" space="xs">
                                             <Text className="text-gray-900 font-bold text-2xl">
@@ -428,9 +440,7 @@ export default function FraudReportLayout() {
                                         </HStack>
                                     </Box>
 
-                                    <Box
-                                        className="flex-1 bg-white rounded-xl p-3 shadow-sm border border-gray-200"
-                                    >
+                                    <Box className="flex-1 bg-white rounded-xl p-3 shadow-sm border border-gray-200">
                                         <Text className="text-gray-500 text-xs">TOP SCAM</Text>
                                         <HStack className="items-center mt-1" space="xs">
                                             <CreditCard color="#f59e0b" size={16} />
@@ -451,18 +461,12 @@ export default function FraudReportLayout() {
                                     <Pressable>
                                         <Box
                                             className="bg-white rounded-xl p-3 shadow-sm border border-orange-200"
-                                            style={{
-                                                backgroundColor: 'rgba(251, 146, 60, 0.05)',
-                                            }}
+                                            style={{ backgroundColor: 'rgba(251, 146, 60, 0.05)' }}
                                         >
                                             <HStack space="sm">
                                                 <Box
                                                     className="rounded-full items-center justify-center"
-                                                    style={{
-                                                        width: 40,
-                                                        height: 40,
-                                                        backgroundColor: 'rgba(251, 146, 60, 0.2)'
-                                                    }}
+                                                    style={{ width: 40, height: 40, backgroundColor: 'rgba(251, 146, 60, 0.2)' }}
                                                 >
                                                     <Users color="#f59e0b" size={20} />
                                                 </Box>
@@ -488,6 +492,13 @@ export default function FraudReportLayout() {
                         </Box>
                     </Box>
                 )}
+
+                {/* Auth Modal */}
+                <AuthModal
+                    visible={showAuthModal}
+                    onClose={() => setShowAuthModal(false)}
+                    actionLabel="um Vorfälle zu melden"
+                />
             </SafeAreaView>
         </Box>
     );

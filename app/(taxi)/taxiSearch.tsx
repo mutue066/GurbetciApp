@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import { FlatList, Pressable, TextInput, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Box } from '@/components/ui/box';
@@ -6,10 +6,12 @@ import { VStack } from '@/components/ui/vstack';
 import { HStack } from '@/components/ui/hstack';
 import { Text } from '@/components/ui/text';
 import { Heading } from '@/components/ui/heading';
-import { Search, ChevronLeft, AlertCircle } from 'lucide-react-native';
+import { Search, ChevronLeft, AlertCircle, Lock } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
 import { TaxiStatus, TaxiStatusLabels, TaxiStatusColors, calculateTaxiStatus } from '@/src/enums';
 import { TaxiReport, SearchHistoryItem } from '@/src/types/taxi';
+import { useAuth } from '@/src/hooks/useAuth';
+import { AuthModal } from '@/src/components/AuthModal';
 
 // Mock-Daten für Taxi-Berichte
 const MOCK_TAXI_REPORTS: TaxiReport[] = [
@@ -65,9 +67,20 @@ const MOCK_TAXI_REPORTS: TaxiReport[] = [
 
 export default function TaxiSearchScreen() {
     const router = useRouter();
+    const { isLoggedIn } = useAuth();
+
     const [searchQuery, setSearchQuery] = useState('');
     const [selectedFilter, setSelectedFilter] = useState<'all' | TaxiStatus>('all');
     const [searchHistory, setSearchHistory] = useState<SearchHistoryItem[]>([]);
+    const [showAuthModal, setShowAuthModal] = useState(false);
+
+    const handleReportPress = () => {
+        if (!isLoggedIn) {
+            setShowAuthModal(true);
+        } else {
+            router.push('/(taxi)/taxiReport');
+        }
+    };
 
     // Automatische Großbuchstaben-Konvertierung
     const handleSearchChange = (text: string) => {
@@ -381,23 +394,27 @@ export default function TaxiSearchScreen() {
                         right: 0,
                         padding: 16,
                         paddingBottom: Platform.OS === 'ios' ? 32 : 16,
+                        backgroundColor: 'transparent',
                     }}
                 >
                     <Pressable
-                        onPress={() => router.push('/(taxi)/taxiReport')}
+                        onPress={handleReportPress}
                         style={{
-                            backgroundColor: '#ef4444',
+                            backgroundColor: isLoggedIn ? '#ef4444' : '#9ca3af',
                             borderRadius: 12,
                             paddingVertical: 16,
-                            shadowColor: '#ef4444',
+                            shadowColor: isLoggedIn ? '#ef4444' : '#9ca3af',
                             shadowOffset: { width: 0, height: 6 },
-                            shadowOpacity: 0.4,
+                            shadowOpacity: isLoggedIn ? 0.4 : 0.2,
                             shadowRadius: 12,
                             elevation: 8,
                         }}
                     >
                         <HStack className="items-center justify-center" space="sm">
-                            <AlertCircle color="#ffffff" size={22} />
+                            {isLoggedIn
+                                ? <AlertCircle color="#ffffff" size={22} />
+                                : <Lock color="#ffffff" size={20} />
+                            }
                             <Text
                                 style={{
                                     color: '#ffffff',
@@ -408,9 +425,30 @@ export default function TaxiSearchScreen() {
                             >
                                 Taxi Melden
                             </Text>
+                            {!isLoggedIn && (
+                                <Box
+                                    style={{
+                                        backgroundColor: 'rgba(255,255,255,0.2)',
+                                        borderRadius: 6,
+                                        paddingHorizontal: 6,
+                                        paddingVertical: 2,
+                                    }}
+                                >
+                                    <Text style={{ color: '#ffffff', fontSize: 10, fontWeight: '600' }}>
+                                        Anmeldung
+                                    </Text>
+                                </Box>
+                            )}
                         </HStack>
                     </Pressable>
                 </Box>
+
+                {/* Auth Modal */}
+                <AuthModal
+                    visible={showAuthModal}
+                    onClose={() => setShowAuthModal(false)}
+                    actionLabel="um Taxis zu melden"
+                />
             </SafeAreaView>
         </Box>
     );
