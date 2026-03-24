@@ -1,11 +1,11 @@
 import { Tabs } from "expo-router";
-import { Home, Calculator, ShieldAlert } from "lucide-react-native";
+import { Home, Calculator, ShieldAlert, UserCircle } from "lucide-react-native";
 
 export default function RootLoayout() {
     return (
         <Tabs
             screenOptions={{
-                tabBarActiveTintColor: '#007AFF',
+                tabBarActiveTintColor: '#ef4444',
                 headerShown: false
             }}>
 
@@ -20,7 +20,7 @@ export default function RootLoayout() {
             <Tabs.Screen
                 name="currencyConverter"
                 options={{
-                    title: 'Währungsrechner',
+                    title: 'Währung',
                     tabBarIcon: ({ color }) => <Calculator size={24} color={color} />
                 }}
             />
@@ -29,7 +29,15 @@ export default function RootLoayout() {
                 name="fraudReport"
                 options={{
                     title: 'Betrug Melden',
-                    tabBarIcon: ({ color }) => <ShieldAlert size={24} color='red' />
+                    tabBarIcon: ({ color }) => <ShieldAlert size={24} color={color} />
+                }}
+            />
+
+            <Tabs.Screen
+                name="account"
+                options={{
+                    title: 'Konto',
+                    tabBarIcon: ({ color }) => <UserCircle size={24} color={color} />
                 }}
             />
         </Tabs>

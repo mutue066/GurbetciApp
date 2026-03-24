@@ -1,15 +1,12 @@
 import React from 'react';
-import {
-    Modal,
-    Pressable,
-    Alert,
-} from 'react-native';
+import { Modal, Pressable } from 'react-native';
 import { Box } from '@/components/ui/box';
 import { VStack } from '@/components/ui/vstack';
 import { HStack } from '@/components/ui/hstack';
 import { Text } from '@/components/ui/text';
 import { Heading } from '@/components/ui/heading';
-import { X, Mail, LogIn, UserPlus } from 'lucide-react-native';
+import { X, LogIn, UserPlus } from 'lucide-react-native';
+import { useRouter } from 'expo-router';
 
 interface AuthModalProps {
     /** Ob das Modal sichtbar ist */
@@ -21,25 +18,22 @@ interface AuthModalProps {
 }
 
 /**
- * AuthModal – Anmelde/Registrierungs-Prompt
+ * AuthModal – Anmelde/Registrierungs-Prompt (Bottom Sheet)
  *
- * Erscheint wenn ein nicht-eingeloggter Nutzer eine Auth-geschützte
- * Aktion ausführen will. Zeigt Login & Registrierungs-Optionen.
- *
- * TODO: onLogin / onRegister mit Clerk-Navigation verknüpfen
+ * Erscheint wenn ein nicht-eingeloggter Nutzer eine geschützte
+ * Aktion ausführen will. Navigiert zu /auth/login oder /auth/register.
  */
 export function AuthModal({ visible, onClose, actionLabel }: AuthModalProps) {
+    const router = useRouter();
 
     const handleLogin = () => {
         onClose();
-        // TODO: router.push('/auth/login')
-        Alert.alert('Coming Soon', 'Login wird in Kürze verfügbar sein.');
+        router.push('/(auth)/login' as any);
     };
 
     const handleRegister = () => {
         onClose();
-        // TODO: router.push('/auth/register')
-        Alert.alert('Coming Soon', 'Registrierung wird in Kürze verfügbar sein.');
+        router.push('/(auth)/register' as any);
     };
 
     return (
@@ -54,7 +48,7 @@ export function AuthModal({ visible, onClose, actionLabel }: AuthModalProps) {
                 style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.5)' }}
                 onPress={onClose}
             >
-                {/* Modal-Sheet (nicht pressable damit Klick nicht durchgeht) */}
+                {/* Modal-Sheet */}
                 <Pressable
                     style={{ marginTop: 'auto' }}
                     onPress={(e) => e.stopPropagation()}
@@ -101,15 +95,14 @@ export function AuthModal({ visible, onClose, actionLabel }: AuthModalProps) {
                             <VStack space="sm" style={{ alignItems: 'center' }}>
                                 <Box
                                     style={{
-                                        width: 64,
-                                        height: 64,
-                                        borderRadius: 32,
+                                        borderRadius: 999,
                                         backgroundColor: '#fef2f2',
                                         alignItems: 'center',
                                         justifyContent: 'center',
+                                        padding: 16,
                                     }}
                                 >
-                                    <Text style={{ fontSize: 30 }}>🔒</Text>
+                                    <Text className="text-4xl">🔒</Text>
                                 </Box>
                                 <Heading size="xl" style={{ textAlign: 'center', color: '#111827' }}>
                                     Anmeldung erforderlich
@@ -123,7 +116,7 @@ export function AuthModal({ visible, onClose, actionLabel }: AuthModalProps) {
                                     }}
                                 >
                                     {actionLabel
-                                        ? `Bitte melde dich an ${actionLabel}.`
+                                        ? 'Bitte melde dich an ' + actionLabel + '.'
                                         : 'Bitte melde dich an um fortzufahren.'
                                     }
                                     {' '}Deine Daten helfen uns, Fake-Meldungen zu verhindern.
@@ -175,13 +168,7 @@ export function AuthModal({ visible, onClose, actionLabel }: AuthModalProps) {
                                         space="sm"
                                     >
                                         <LogIn size={20} color="#ffffff" />
-                                        <Text
-                                            style={{
-                                                color: '#ffffff',
-                                                fontSize: 16,
-                                                fontWeight: '700',
-                                            }}
-                                        >
+                                        <Text style={{ color: '#ffffff', fontSize: 16, fontWeight: '700' }}>
                                             Anmelden
                                         </Text>
                                     </HStack>
@@ -203,13 +190,7 @@ export function AuthModal({ visible, onClose, actionLabel }: AuthModalProps) {
                                         space="sm"
                                     >
                                         <UserPlus size={20} color="#374151" />
-                                        <Text
-                                            style={{
-                                                color: '#374151',
-                                                fontSize: 16,
-                                                fontWeight: '700',
-                                            }}
-                                        >
+                                        <Text style={{ color: '#374151', fontSize: 16, fontWeight: '700' }}>
                                             Neu registrieren
                                         </Text>
                                     </HStack>
@@ -217,13 +198,7 @@ export function AuthModal({ visible, onClose, actionLabel }: AuthModalProps) {
 
                                 {/* Skip */}
                                 <Pressable onPress={onClose} style={{ paddingVertical: 8 }}>
-                                    <Text
-                                        style={{
-                                            color: '#9ca3af',
-                                            fontSize: 13,
-                                            textAlign: 'center',
-                                        }}
-                                    >
+                                    <Text style={{ color: '#9ca3af', fontSize: 13, textAlign: 'center' }}>
                                         Später anmelden
                                     </Text>
                                 </Pressable>
