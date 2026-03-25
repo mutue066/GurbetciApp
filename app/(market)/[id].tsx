@@ -163,8 +163,9 @@ export default function ProductDetailScreen() {
                                 const diff = depot.price - (cheapest?.price ?? 0);
 
                                 return (
-                                    <Pressable key={depot.depotId} onPress={showComingSoonToast}>
-                                    <Box
+                                    <Pressable
+                                        key={depot.depotId}
+                                        onPress={showComingSoonToast}
                                         className="bg-white rounded-2xl overflow-hidden border"
                                         style={{
                                             borderColor: isFirst ? '#bbf7d0' : '#e5e7eb',
@@ -241,7 +242,6 @@ export default function ProductDetailScreen() {
                                                 </VStack>
                                             </HStack>
                                         </HStack>
-                                    </Box>
                                     </Pressable>
                                 );
                             })}
