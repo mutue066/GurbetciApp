@@ -28,7 +28,7 @@ export default function RootLayout() {
   }, [loaded]);
 
   if (!loaded) {
-    return null; // Warten bis Fonts geladen sind
+    return null;
   }
 
   return (
@@ -36,6 +36,7 @@ export default function RootLayout() {
       <GluestackUIProvider mode="light">
         <Stack>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="(onboarding)" options={{ headerShown: false }} />
           <Stack.Screen name="(taxi)" options={{ headerShown: false }} />
           <Stack.Screen name="(market)" options={{ headerShown: false }} />
           <Stack.Screen name="(legal)" options={{ headerShown: false }} />

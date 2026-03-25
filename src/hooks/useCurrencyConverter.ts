@@ -1,13 +1,18 @@
 import { useState, useEffect } from "react";
 import { Currency, ExchangeRateResponse } from "@/src/types/currency";
+import { getHomeCurrency } from "@/src/hooks/useOnboarding";
 
 export function useCurrencyConverter() {
     const [fromCurrency, setFromCurrency] = useState<Currency>("EUR");
+
+    useEffect(() => {
+        getHomeCurrency().then((saved) => setFromCurrency(saved as Currency));
+    }, []);
     const [toCurrency, setToCurrency] = useState<Currency>("TRY");
     const [exchangeRate, setExchangeRate] = useState<number | null>(null);
     const [isLoadingRate, setIsLoadingRate] = useState(false);
-    const [pricePerItem, setPricePerItem] = useState("25");
-    const [quantity, setQuantity] = useState(3);
+    const [pricePerItem, setPricePerItem] = useState("1");
+    const [quantity, setQuantity] = useState(1);
 
     const totalInOriginal = parseFloat((pricePerItem || "0").replace(",", ".")) * quantity;
     const totalConverted =
