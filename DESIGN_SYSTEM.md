@@ -439,6 +439,7 @@ style={{
 4. **Vermeide**: Zu helle Grautöne für wichtigen Text
 5. **Vermeide**: Custom Farben ohne Dokumentation
 6. **Vermeide**: Fehlende Schatten bei erhöhten Elementen
+7. **Vermeide**: Magic Numbers in Inline-Styles (siehe Abschnitt unten)
 
 ### **Accessibility**
 - Mindest-Kontrast für Text: **4.5:1** (WCAG AA)
@@ -461,6 +462,64 @@ style={{
 // iOS Bottom-Padding (für Home Indicator)
 paddingBottom: Platform.OS === 'ios' ? 32 : 16
 ```
+
+---
+
+## 🚫 Keine Magic Numbers
+
+Inline-`style`-Werte wie `fontSize: 22`, `width: 80`, `height: 48` sind verboten, weil sie auf verschiedenen Geräten unterschiedlich wirken und nicht skalieren.
+
+### **Schriftgrößen — immer über Komponenten-Props**
+```tsx
+// FALSCH
+<Text style={{ fontSize: 22, fontWeight: '700' }}>Preis</Text>
+
+// RICHTIG
+<Heading size="xl" className="font-bold">Preis</Heading>
+<Text size="lg" className="font-bold">Preis</Text>
+```
+
+Verfügbare `size`-Werte für `<Text>`: `xs`, `sm`, `md`, `lg`, `xl`, `2xl`
+Verfügbare `size`-Werte für `<Heading>`: `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, `4xl`
+
+### **Breiten & Höhen — immer flex-basiert**
+```tsx
+// FALSCH
+<Box style={{ width: 80, height: 80 }}>
+
+// RICHTIG — Seitenverhältnis statt feste Pixel
+<Box className="w-full" style={{ aspectRatio: 1 }}>
+
+// RICHTIG — Tailwind-Klassen für bekannte Größen
+<Box className="w-8 h-8">        // 32px Kreis (Rang-Badge)
+<Box className="w-7 h-7">        // 28px (Header-Spacer)
+```
+
+### **Buttons — immer über className**
+```tsx
+// FALSCH
+<Pressable style={{ borderRadius: 14, paddingVertical: 15 }}>
+
+// RICHTIG
+<Pressable className="rounded-2xl py-4">
+```
+
+### **Abstände — immer über Tailwind oder space-Props**
+```tsx
+// FALSCH
+<Box style={{ marginTop: 12, gap: 10 }}>
+
+// RICHTIG
+<VStack space="md">
+<Box className="mt-3">
+```
+
+### **Wann sind Inline-Styles erlaubt?**
+Nur für Werte die **nicht** über Tailwind/Props abbildbar sind:
+- Dynamische Farben: `style={{ backgroundColor: marketColor }}`
+- Farbakzente mit Transparenz: `style={{ backgroundColor: marketColor + '20' }}`
+- Die farbige Akzentlinie: `style={{ width: 5, backgroundColor: marketColor }}` (Design-Konstante)
+- ScrollView `contentContainerStyle` für Padding
 
 ---
 
