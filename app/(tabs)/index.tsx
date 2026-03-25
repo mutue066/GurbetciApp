@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Text } from "@/components/ui/text";
 import { Box } from "@/components/ui/box";
 import { Heading } from "@/components/ui/heading";
@@ -8,10 +8,38 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Pressable, ScrollView } from "react-native";
 import { ShieldAlert, BadgeEuro, Newspaper, Car } from "lucide-react-native";
 import { useRouter } from "expo-router";
-
+import { getOnboardingStatus, getHomeCurrency } from "@/src/hooks/useOnboarding";
 
 export default function HomeScreen() {
     const router = useRouter();
+    const [checked, setChecked] = useState(false);
+    const [homeCurrency, setHomeCurrency] = useState('EUR');
+    const [tryRate, setTryRate] = useState<number | null>(null);
+
+    useEffect(() => {
+        getOnboardingStatus().then(async (done) => {
+            if (!done) {
+                router.replace('/(onboarding)');
+                return;
+            }
+            setChecked(true);
+            const currency = await getHomeCurrency();
+            setHomeCurrency(currency);
+            try {
+                const apiKey = process.env.EXPO_PUBLIC_EXCHANGE_RATE_KEY;
+                const res = await fetch(`https://v6.exchangerate-api.com/v6/${apiKey}/latest/${currency}`);
+                const data = await res.json();
+                if (data.result === 'success') {
+                    setTryRate(data.conversion_rates['TRY']);
+                }
+            } catch {
+                // Rate bleibt null, Fallback-Text wird angezeigt
+            }
+        });
+    }, []);
+
+    if (!checked) return null;
+
     return (
         <Box className="flex-1 bg-gray-50">
             <SafeAreaView style={{ flex: 1 }}>
@@ -42,7 +70,11 @@ export default function HomeScreen() {
                                         </HStack>
                                         <VStack>
                                             <Heading size="md" className="text-white">Währung</Heading>
-                                            <Text className="text-blue-100 text-xs">₺ 36,50 / €</Text>
+                                            <Text className="text-blue-100 text-xs">
+                                                {tryRate !== null
+                                                    ? `₺ ${tryRate.toFixed(2).replace('.', ',')} / ${homeCurrency}`
+                                                    : `... / ${homeCurrency}`}
+                                            </Text>
                                         </VStack>
                                     </VStack>
                                 </Box>
