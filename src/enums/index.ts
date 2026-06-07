@@ -5,8 +5,17 @@ export {
     FraudCategory,
     FraudCategoryLabels,
     FraudCategoryIcons,
-    FraudCategoryColors
+    FraudCategoryColors,
+    REPORTABLE_CATEGORIES,
+    FILTERABLE_CATEGORIES,
 } from './FraudCategory';
+
+export {
+    FRAUD_ISSUE_TAGS,
+    getTagLabel,
+    getTagColor,
+} from './FraudIssueTags';
+export type { FraudIssueTagId } from './FraudIssueTags';
 
 export {
     RiskLevel,
