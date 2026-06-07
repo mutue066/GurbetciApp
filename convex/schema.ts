@@ -64,7 +64,7 @@ export default defineSchema({
     .index("by_status_created", ["status", "createdAt"]),
 
   // ============================================================
-  // Betrugs-Meldungen (Restaurant, Geschäft, Straßen-Betrüger)
+  // Betrugs-Meldungen (Restaurant, Friseur, Geschäft, Straße, etc.)
   // ============================================================
   fraudReports: defineTable({
     // Wer hat gemeldet?
@@ -74,12 +74,24 @@ export default defineSchema({
     // Kategorie & Details
     category: v.union(
       v.literal("restaurant"),
+      v.literal("barber"),
       v.literal("shop"),
-      v.literal("street_scam")
+      v.literal("street_scam"),
+      v.literal("nightlife"),
+      v.literal("exchange"),
+      v.literal("pickpocket"),
+      v.literal("hotel"),
+      v.literal("tour"),
+      v.literal("health"),
+      v.literal("other")
     ),
     title: v.string(),
     description: v.string(),
-    tags: v.array(v.string()), // Kategorie-spezifische Tags
+    tags: v.array(v.string()), // Problem-Tags aus FraudIssueTags
+
+    // Geschäfts-Informationen
+    businessName: v.optional(v.string()), // Name des Geschäfts/Restaurants
+    address: v.optional(v.string()),      // Volle Adresse
 
     // GPS Standort
     latitude: v.number(),
@@ -97,7 +109,10 @@ export default defineSchema({
       v.literal("high")
     ),
 
-    // Moderation
+    // Community-Bestätigung
+    confirmCount: v.number(), // "Kann ich bestätigen"-Zähler
+
+    // Moderation (Moderation-First: pending → approved/rejected)
     status: v.union(
       v.literal("pending"),
       v.literal("approved"),

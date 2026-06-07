@@ -8,26 +8,42 @@ import { haversineDistance } from "./utils/geo";
 const MAX_REPORTS_PER_DAY = 5;
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
+/**
+ * Alle gültigen Fraud-Kategorien (ohne "taxi" – das wird in der App umgeleitet)
+ */
+const FRAUD_CATEGORY_VALIDATOR = v.union(
+  v.literal("restaurant"),
+  v.literal("barber"),
+  v.literal("shop"),
+  v.literal("street_scam"),
+  v.literal("nightlife"),
+  v.literal("exchange"),
+  v.literal("pickpocket"),
+  v.literal("hotel"),
+  v.literal("tour"),
+  v.literal("health"),
+  v.literal("other")
+);
+
 // ============================================================
 // MUTATIONS
 // ============================================================
 
 /**
  * Neue Betrugs-Meldung erstellen
+ * Status startet immer als "pending" (Moderation-First)
  */
 export const create = mutation({
   args: {
-    category: v.union(
-      v.literal("restaurant"),
-      v.literal("shop"),
-      v.literal("street_scam")
-    ),
+    category: FRAUD_CATEGORY_VALIDATOR,
     title: v.string(),
     description: v.string(),
     tags: v.array(v.string()),
     latitude: v.number(),
     longitude: v.number(),
     locationName: v.optional(v.string()),
+    businessName: v.optional(v.string()),
+    address: v.optional(v.string()),
     photoIds: v.optional(v.array(v.id("_storage"))),
     riskLevel: v.optional(
       v.union(v.literal("low"), v.literal("moderate"), v.literal("high"))
@@ -90,7 +106,7 @@ export const create = mutation({
       );
     }
 
-    // 4. Meldung erstellen
+    // 4. Meldung erstellen (immer als "pending" – Moderation-First)
     const reportId = await ctx.db.insert("fraudReports", {
       userId: profile._id,
       tokenIdentifier: identity.tokenIdentifier,
@@ -101,9 +117,12 @@ export const create = mutation({
       latitude: args.latitude,
       longitude: args.longitude,
       locationName: args.locationName,
+      businessName: args.businessName,
+      address: args.address,
       gpsVerified: true,
       photoIds: args.photoIds,
       riskLevel: args.riskLevel ?? "moderate",
+      confirmCount: 0,
       status: "pending",
       createdAt: Date.now(),
     });
@@ -118,22 +137,51 @@ export const create = mutation({
   },
 });
 
+/**
+ * Community-Bestätigung: Ein anderer Nutzer bestätigt einen Report
+ */
+export const confirm = mutation({
+  args: {
+    reportId: v.id("fraudReports"),
+  },
+  handler: async (ctx, args) => {
+    const identity = await ctx.auth.getUserIdentity();
+    if (!identity) {
+      throw new Error("Du musst eingeloggt sein.");
+    }
+
+    const report = await ctx.db.get(args.reportId);
+    if (!report) {
+      throw new Error("Meldung nicht gefunden.");
+    }
+
+    if (report.status !== "approved") {
+      throw new Error("Nur genehmigte Meldungen können bestätigt werden.");
+    }
+
+    // Verhindere Selbst-Bestätigung
+    if (report.tokenIdentifier === identity.tokenIdentifier) {
+      throw new Error("Du kannst deine eigene Meldung nicht bestätigen.");
+    }
+
+    await ctx.db.patch(args.reportId, {
+      confirmCount: report.confirmCount + 1,
+    });
+
+    return { success: true };
+  },
+});
+
 // ============================================================
 // QUERIES
 // ============================================================
 
 /**
- * Alle genehmigten Betrugs-Meldungen
+ * Alle genehmigten Betrugs-Meldungen (für die Karte)
  */
 export const getApproved = query({
   args: {
-    category: v.optional(
-      v.union(
-        v.literal("restaurant"),
-        v.literal("shop"),
-        v.literal("street_scam")
-      )
-    ),
+    category: v.optional(FRAUD_CATEGORY_VALIDATOR),
     limit: v.optional(v.number()),
   },
   handler: async (ctx, args) => {
@@ -158,20 +206,14 @@ export const getApproved = query({
 });
 
 /**
- * Meldungen in der Nähe
+ * Meldungen in der Nähe (für die Karte + Geofencing)
  */
 export const getNearby = query({
   args: {
     latitude: v.number(),
     longitude: v.number(),
     radiusMeters: v.optional(v.number()),
-    category: v.optional(
-      v.union(
-        v.literal("restaurant"),
-        v.literal("shop"),
-        v.literal("street_scam")
-      )
-    ),
+    category: v.optional(FRAUD_CATEGORY_VALIDATOR),
     limit: v.optional(v.number()),
   },
   handler: async (ctx, args) => {
@@ -206,6 +248,18 @@ export const getNearby = query({
       .filter((report) => report.distance <= radius)
       .sort((a, b) => a.distance - b.distance)
       .slice(0, limit);
+  },
+});
+
+/**
+ * Einzelne Meldung laden (für Detail-View)
+ */
+export const getById = query({
+  args: {
+    reportId: v.id("fraudReports"),
+  },
+  handler: async (ctx, args) => {
+    return await ctx.db.get(args.reportId);
   },
 });
 
