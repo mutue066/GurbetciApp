@@ -8,12 +8,6 @@ export default function FraudLayout() {
             }}
         >
             <Stack.Screen
-                name="fraudMap"
-                options={{
-                    title: 'Betrugswarnung',
-                }}
-            />
-            <Stack.Screen
                 name="fraudReport"
                 options={{
                     title: 'Betrug Melden',
